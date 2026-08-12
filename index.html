@@ -1,5 +1,3 @@
-
-
 Index · HTML
 <!DOCTYPE html>
 <html lang="en">
@@ -20,12 +18,6 @@ Index · HTML
     .serif-italic { font-family: 'Playfair Display', serif; }
  
     @media print {
-      /* Tiap section gak boleh kepotong di tengah halaman */
-      section {
-        page-break-inside: avoid;
-        break-inside: avoid;
-      }
- 
       /* Paksa section baru mulai di halaman baru */
       #about, #skills, #projects, #contact {
         page-break-before: always;
@@ -39,7 +31,7 @@ Index · HTML
  
       /* Sembunyikan navbar fixed biar gak nutupin konten pas print */
       nav {
-        display: none;
+        display: none !important;
       }
  
       /* Hilangkan animasi bounce yang gak guna di print */
@@ -47,7 +39,8 @@ Index · HTML
         animation: none;
       }
  
-      /* Card di grid Skills/Project jangan kepotong di tengah */
+      /* Cuma card individual yang gak boleh kepotong, bukan seluruh section
+         (section Project berisi banyak card jadi gak muat 1 halaman) */
       .grid > div, .grid > a {
         page-break-inside: avoid;
         break-inside: avoid;
@@ -297,6 +290,3 @@ Index · HTML
 </body>
 </html>
  
-
-
-
